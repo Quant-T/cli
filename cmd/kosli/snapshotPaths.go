@@ -4,9 +4,7 @@ import (
 	"context"
 	"fmt"
 	"io"
-	"path/filepath"
 	"slices"
-	"strings"
 	"time"
 
 	validator "github.com/go-playground/validator/v10"
@@ -236,18 +234,7 @@ func loadPaths(pathsSpecFile string, unmatched func(patterns []string) error) (w
 func processPathSpecFile(pathsSpecFile string) (*server.PathsSpec, error) {
 	var ps *server.PathsSpec
 	v := viper.New()
-	dir, file := filepath.Split(pathsSpecFile)
-	file = strings.TrimSuffix(file, filepath.Ext(file))
-
-	// Set the base name of the pathspec file, without the file extension.
-	v.SetConfigName(file)
-
-	// Set the dir path where viper should look for the
-	// pathspec file. By default, we are looking in the current working directory.
-	if dir == "" {
-		dir = "."
-	}
-	v.AddConfigPath(dir)
+	v.SetConfigFile(pathsSpecFile)
 
 	if err := v.ReadInConfig(); err != nil {
 		return ps, fmt.Errorf("failed to parse path spec file [%s] : %v", pathsSpecFile, err)

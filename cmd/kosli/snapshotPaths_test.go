@@ -35,9 +35,8 @@ func (suite *SnapshotPathsTestSuite) TestSnapshotPathsCmd() {
 			wantError: true,
 			name:      "fails when paths spec file does not exist",
 			cmd:       fmt.Sprintf(`snapshot paths --paths-file testdata/paths-files/does-not-exist.yml %s %s`, suite.envName, suite.defaultKosliArguments),
-			// Anchored at both ends; the only loose part is the absolute path
-			// prefix of the search dir, which varies by checkout location.
-			goldenRegex: `\AError: failed to parse path spec file \[testdata/paths-files/does-not-exist\.yml\] : Config File "does-not-exist" Not Found in "\[[^"\]]*/cmd/kosli/testdata/paths-files\]"\n\z`,
+			// Match the OS-specific open error suffix while pinning the rest.
+			goldenRegex: `\AError: failed to parse path spec file \[testdata/paths-files/does-not-exist\.yml\] : open testdata/paths-files/does-not-exist\.yml: .+\n\z`,
 		},
 		{
 			wantError: true,
